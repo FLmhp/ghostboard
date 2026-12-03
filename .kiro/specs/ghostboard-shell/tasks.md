@@ -20,8 +20,8 @@ Conventions used by every task:
 
 ## Tasks
 
-- [ ] 1. Domain types and repository contract
-  - [ ] 1.1 Create domain type files
+- [x] 1. Domain types and repository contract
+  - [x] 1.1 Create domain type files
     - Create `src/types/board.ts` (`Board`), `src/types/sync.ts` (`SyncStatus` union with the transient-`syncing` comment), `src/types/post.ts` (`Post`, `PostOrigin`; comment on `clientCreatedAt` states it is a Canonical_Timestamp from `toISOString()`; comment on `mutationId` states it is repository-generated), `src/types/connectivity.ts` (`ConnectivityState`), `src/types/data-mode.ts` (`DataMode`, plus an exported `LOCAL_DEMO_MODE` constant).
     - String-literal unions only, no `enum`. Use `import type`.
     - Depends on: none
@@ -29,7 +29,7 @@ Conventions used by every task:
     - Done when: `npm run build` compiles with the new files and none imports from outside `src/types/`.
     - _Requirements: 3.9, 3.10, 3.12, 5.1, 5.11, 6.2, 9.1, 9.5_
 
-  - [ ] 1.2 Create the repository contract
+  - [x] 1.2 Create the repository contract
     - Create `src/db/repositories/post-repository.ts` with `RepositoryErrorKind`, `RepositoryError`, `RepositoryResult<T>`, `CreatePostInput` (no `mutationId` field), and `PostRepository` (`listBoards`, `listPostsByBoard`, `createPost`).
     - Imports only from `src/types/`. No `dexie`, `@supabase/supabase-js`, or browser storage API.
     - Depends on: 1.1
@@ -38,8 +38,8 @@ Conventions used by every task:
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 9.1, 9.4, 9.5, 9.9_
 
 - [ ] 2. Test tooling (scripts, configs, type-checked tests, shared helpers)
-  - [ ] 2.1 Add Vitest config and npm scripts
-    - Create `vitest.config.ts` (Node environment, no DOM environment, `include` limited to `tests/unit/**/*.test.{ts,tsx}` and `tests/properties/**/*.test.{ts,tsx}`, `esbuild: { jsx: 'automatic' }` so `.test.tsx` files compile).
+  - [x] 2.1 Add Vitest config and npm scripts
+    - Create `vitest.config.ts` (Node environment, no DOM environment, `include` limited to `tests/unit/**/*.test.{ts,tsx}` and `tests/properties/**/*.test.{ts,tsx}`, `oxc: { jsx: { runtime: 'automatic' } }` so `.test.tsx` files compile). Vite 8 uses Oxc for JS/JSX transforms, so this Oxc setting replaces the originally planned `esbuild: { jsx: 'automatic' }`; esbuild options are ignored with a warning ("Both esbuild and oxc options were set").
     - Edit `package.json` scripts only: add `typecheck` (`tsc -b`), `test` (`vitest run tests/unit`), `test:properties` (`vitest run tests/properties`), `test:e2e` (`playwright test`), `check` (lint, typecheck, build, test, test:properties, in that order). `npm` runs scripts through `cmd` on Windows, so `&&` inside `package.json` works, but it is not valid in Windows PowerShell 5.1 when typed directly. Keep `check` inside `package.json` only and document PowerShell usage as running `npm run check`. Do not add `npm-run-all`. If the sequence cannot be expressed without a new dependency, ask the user.
     - Depends on: none
     - Files: `vitest.config.ts`, `package.json`
@@ -75,7 +75,7 @@ Conventions used by every task:
     - Done when: `npm run typecheck` passes with both files present and the arbitraries produce at least one astral-plane string in a 100-sample draw.
     - _Requirements: 10.2, 10.3, 10.8_
 
-  - [ ] 2.5 Ensure .gitignore entries and no tracked secrets
+  - [x] 2.5 Ensure .gitignore entries and no tracked secrets
     - Read the existing `.gitignore` first. Add only the missing entries from this list and keep existing lines: `node_modules/`, `dist/`, `.env`, `.env.*`, `!.env.example` (after `.env.*`), `test-results/`, `playwright-report/`, `playwright/.cache/`, `coverage/`. Also add `dist-test/`, the Test_Build output directory used by 2.2.
     - Never add `.kiro/`, `docs/`, or `package-lock.json`, or any path under them. If the file already ignores one of them, remove only that line and report it.
     - Run `git ls-files` and report whether any `.env` or `.env.*` file other than `.env.example` is tracked. Do not stage, commit, or rewrite history. Create no `.env` file and write no credential value anywhere in this feature.

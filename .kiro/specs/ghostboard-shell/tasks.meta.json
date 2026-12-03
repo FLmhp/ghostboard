@@ -1,0 +1,60 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create domain type files": [
+      {
+        "executionId": "a37a4917-7002-4853-852b-99bb0164aa2c",
+        "chatSessionId": "sess_5f4e8fd9-3e09-4bed-8945-0d4d4ac811e1",
+        "timestamp": 1796322258016
+      },
+      {
+        "executionId": "ffd0a256-94b9-48dc-b0be-a5d2bddc4061",
+        "chatSessionId": "sess_5f4e8fd9-3e09-4bed-8945-0d4d4ac811e1",
+        "timestamp": 1796322693789
+      }
+    ],
+    "1.2 Create the repository contract": [
+      {
+        "executionId": "02fe8bb5-129e-4231-8645-97b063b395ff",
+        "chatSessionId": "sess_5f4e8fd9-3e09-4bed-8945-0d4d4ac811e1",
+        "timestamp": 1796322768750
+      },
+      {
+        "executionId": "4879abf2-c7bd-4d1f-b195-d7be4993c27f",
+        "chatSessionId": "sess_5f4e8fd9-3e09-4bed-8945-0d4d4ac811e1",
+        "timestamp": 1796323011336
+      }
+    ],
+    "1. Domain types and repository contract": [
+      {
+        "executionId": "4879abf2-c7bd-4d1f-b195-d7be4993c27f",
+        "chatSessionId": "sess_5f4e8fd9-3e09-4bed-8945-0d4d4ac811e1",
+        "timestamp": 1796323011342
+      }
+    ],
+    "2.1 Add Vitest config and npm scripts": [
+      {
+        "executionId": "ec617c2f-9b42-4e67-8c28-209321e91446",
+        "chatSessionId": "sess_5f4e8fd9-3e09-4bed-8945-0d4d4ac811e1",
+        "timestamp": 1796323137472
+      },
+      {
+        "executionId": "86c9d08f-5e47-42f2-867d-eafe477c8f5c",
+        "chatSessionId": "sess_5f4e8fd9-3e09-4bed-8945-0d4d4ac811e1",
+        "timestamp": 1796323707927
+      }
+    ],
+    "2.5 Ensure .gitignore entries and no tracked secrets": [
+      {
+        "executionId": "41f4f5bf-4ffb-4320-ab21-e7f084130cd3",
+        "chatSessionId": "sess_5f4e8fd9-3e09-4bed-8945-0d4d4ac811e1",
+        "timestamp": 1796323755009
+      },
+      {
+        "executionId": "69d577e4-1b07-495a-9251-36f682fa2563",
+        "chatSessionId": "sess_5f4e8fd9-3e09-4bed-8945-0d4d4ac811e1",
+        "timestamp": 1796324001503
+      }
+    ]
+  }
+}

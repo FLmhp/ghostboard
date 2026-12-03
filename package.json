@@ -7,7 +7,12 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "test": "vitest run tests/unit",
+    "test:properties": "vitest run tests/properties",
+    "test:e2e": "playwright test",
+    "check": "npm run lint && npm run typecheck && npm run build && npm run test && npm run test:properties"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
