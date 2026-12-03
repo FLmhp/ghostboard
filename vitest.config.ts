@@ -8,6 +8,10 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
-    include: ['tests/unit/**/*.test.{ts,tsx}', 'tests/properties/**/*.test.{ts,tsx}'],
+    include: [
+      'tests/unit/**/*.test.{ts,tsx}',
+      'tests/properties/**/*.test.{ts,tsx}',
+      'tests/integration/**/*.test.ts',
+    ],
   },
 })

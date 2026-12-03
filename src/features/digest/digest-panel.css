@@ -1,0 +1,223 @@
+.digest-panel {
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-accent);
+  background-color: var(--color-surface);
+  padding: var(--space-4);
+  min-width: 0;
+}
+
+.digest-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.digest-header h2 {
+  color: var(--color-accent);
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.digest-toggle {
+  border: 1px solid var(--color-border);
+  background-color: var(--color-background);
+  color: var(--color-muted);
+  padding: var(--space-1) var(--space-3);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.digest-toggle:hover {
+  color: var(--color-text);
+  border-color: var(--color-text);
+}
+
+.digest-body {
+  margin-top: var(--space-3);
+}
+
+.digest-provider-note {
+  max-width: 70ch;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+}
+
+.digest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.digest-generate {
+  border: 1px solid var(--color-accent);
+  background-color: var(--color-background);
+  color: var(--color-accent);
+  padding: var(--space-2) var(--space-4);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.digest-generate:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.digest-pending {
+  color: var(--color-warning);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+
+.digest-error {
+  border: 1px solid var(--color-error);
+  background-color: var(--color-background);
+  padding: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.digest-error-message {
+  color: var(--color-error);
+  overflow-wrap: anywhere;
+}
+
+.digest-retry {
+  margin-top: var(--space-2);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  padding: var(--space-1) var(--space-3);
+}
+
+.digest-retry:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.digest-idle {
+  margin-top: var(--space-4);
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.digest-result {
+  margin-top: var(--space-4);
+}
+
+.digest-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.digest-mode,
+.digest-priority {
+  border: 1px solid var(--color-border);
+  padding: 0 var(--space-2);
+  white-space: nowrap;
+}
+
+.digest-mode[data-mode='llm'] {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.digest-mode[data-mode='local-fallback'] {
+  border-color: var(--color-warning);
+  color: var(--color-warning);
+}
+
+.digest-generated-at,
+.digest-model {
+  color: var(--color-muted);
+}
+
+.digest-priority {
+  color: var(--color-muted);
+}
+
+.digest-priority[data-priority='high'] .digest-priority-value {
+  color: var(--color-warning);
+}
+
+.digest-priority[data-priority='medium'] .digest-priority-value {
+  color: var(--color-accent);
+}
+
+.digest-priority[data-priority='low'] .digest-priority-value {
+  color: var(--color-muted);
+}
+
+.digest-caption {
+  margin-top: var(--space-2);
+  max-width: 70ch;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+}
+
+.digest-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.digest-section h3 {
+  border-bottom: 1px dashed var(--color-border);
+  padding-bottom: var(--space-1);
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+}
+
+.digest-list,
+.digest-sources {
+  margin-top: var(--space-2);
+  font-size: 0.85rem;
+}
+
+.digest-list li,
+.digest-source {
+  position: relative;
+  padding-left: 1.1em;
+  overflow-wrap: anywhere;
+}
+
+.digest-list li::before,
+.digest-source::before {
+  content: '>';
+  position: absolute;
+  left: 0;
+  color: var(--color-accent);
+}
+
+.digest-empty {
+  margin-top: var(--space-2);
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+.digest-sources-section {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--color-border);
+}
+
+.digest-source-title {
+  color: var(--color-text);
+}
+
+@media (max-width: 480px) {
+  .digest-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

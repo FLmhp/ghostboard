@@ -55,6 +55,32 @@
         "chatSessionId": "sess_5f4e8fd9-3e09-4bed-8945-0d4d4ac811e1",
         "timestamp": 1796324001503
       }
+    ],
+    "2.2 Add Playwright config": [
+      {
+        "executionId": "09cc250f-b493-4ea1-9fe7-5db329a29e38",
+        "chatSessionId": "sess_5f4e8fd9-3e09-4bed-8945-0d4d4ac811e1",
+        "timestamp": 1796329162942
+      }
+    ],
+    "2.3 Add tsconfig.test.json so typecheck covers tests and configs": [
+      {
+        "executionId": "5f38a5cd-9237-4eb7-a449-9686353c4200",
+        "chatSessionId": "sess_5f4e8fd9-3e09-4bed-8945-0d4d4ac811e1",
+        "timestamp": 1796329214458
+      },
+      {
+        "executionId": "5f38a5cd-9237-4eb7-a449-9686353c4200",
+        "chatSessionId": "sess_5f4e8fd9-3e09-4bed-8945-0d4d4ac811e1",
+        "timestamp": 1796329269165
+      }
+    ],
+    "2.4 Create shared test arbitraries and clock helper": [
+      {
+        "executionId": "5f38a5cd-9237-4eb7-a449-9686353c4200",
+        "chatSessionId": "sess_5f4e8fd9-3e09-4bed-8945-0d4d4ac811e1",
+        "timestamp": 1796329276333
+      }
     ]
   }
 }

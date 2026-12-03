@@ -29,7 +29,7 @@ Layering: UI components -> feature hooks/logic (`src/features/*`) -> services (`
 3. **Stable mutation IDs.** Generate one UUID `mutationId` per post on the client at creation. Every retry reuses it. Never regenerate.
 4. **Server-side idempotency.** `posts.mutation_id` is the primary key (or unique). A duplicate insert must not create a second row.
 5. **Explicit acknowledgement.** Delete an Outbox item and mark Synced only after a confirmed insert or a confirmed existing server row for that `mutationId`. "Request sent" is not success.
-6. **Bounded retry with backoff.** Exponential backoff (5s, 15s, 45s, 2m, 5m), capped. After the threshold mark `failed`, keep the data, and allow manual Retry. Store `lastError`.
+6. **Bounded retry with backoff.** Retry after 5s, 15s, 45s, and 2m, with a 5m delay ceiling. The fifth failed attempt is terminal: mark `failed`, keep the data, and allow manual Retry. Store `lastError`.
 7. **No silent data loss.** Failures, quota errors, and validation errors surface in state/UI. Never swallow errors or delete local posts on failure.
 8. **Append-only posts (MVP).** Create only. No edit, delete, or conflict resolution.
 
