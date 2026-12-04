@@ -38,7 +38,7 @@ The hardest part was deciding when it was safe to remove an outbox entry. A netw
 ## URLs and submission checklist
 
 - Source: https://github.com/FLmhp/ghostboard
-- Live app: https://flmhp.github.io/ghostboard/
+- Live app: https://ghostboard-virid.vercel.app/
 - Demo video: awaiting a public YouTube upload (under three minutes). Use the [2:30 recording script](demo-script.md).
 
 Verify both public links in a signed-out browser, check that GitHub detects MIT and that the root `.kiro/` folder is visible, and add the real public video URL here. Select **Resurrection**, paste the copy and links into Devpost, then submit. A saved draft is not a submission.

@@ -4,7 +4,7 @@
 
 GhostBoard is an offline-first bulletin board: read and post through a network outage, then sync when the connection returns.
 
-**Kiroween · Resurrection** · [Open GhostBoard](https://flmhp.github.io/ghostboard/) · [MIT](LICENSE)
+**Kiroween · Resurrection** · [Open GhostBoard](https://ghostboard-virid.vercel.app/) · [MIT](LICENSE)
 
 Classic BBSs gave small communities a shared place to leave messages. GhostBoard revives that idea with five boards, a durable local outbox, and an optional digest of recent public activity. No account setup is required for readers or posters.
 
@@ -61,7 +61,7 @@ npm run preview
    The gateway flag supports newer publishable keys. The function itself still verifies each caller's user session before querying posts or claiming a digest slot.
 4. Optionally set `LLM_API_KEY`, `LLM_API_BASE_URL`, and `LLM_MODEL` as **Edge Function secrets** in the Supabase dashboard, or via `supabase secrets set --env-file <ignored-server-env-file>`. For BigModel, set the base URL to `https://open.bigmodel.cn/api/paas/v4` and the model to `glm-4.7-flash`. Do not prefix provider secrets with `VITE_`. With no key, the function tries the no-key Pollinations endpoint; a failed or invalid reply produces an extractive digest instead. A configured provider's failure does not send its key or request to another provider.
 
-For a static host at `/`, deploy `dist` after `npm run build`. GitHub Pages uses `GHOSTBOARD_BASE_PATH=/ghostboard/` so the assets, manifest, and service worker work at the project URL. CI supplies only the public Supabase settings. Never use a catch-all rewrite for `sw.js` or assets. The project used Pages when Vercel login was blocked by account verification.
+Vercel builds the repository at `/` with `npm run build` and the two public Supabase settings; the production site is https://ghostboard-virid.vercel.app/. The GitHub Pages workflow remains as a fallback: it builds with `GHOSTBOARD_BASE_PATH=/ghostboard/` so the assets, manifest, and service worker work under the project path. CI supplies only the public Supabase settings. Never use a catch-all rewrite for `sw.js` or assets.
 
 ## Testing
 
