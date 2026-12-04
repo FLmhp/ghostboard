@@ -32,7 +32,7 @@ The hardest part was deciding when it was safe to remove an outbox entry. A netw
 
 - Vitest and fast-check exercise transaction boundaries, retry schedules, actual mutation/source identity, and digest schema validation.
 - The hosted RPC was called five times with one mutation ID in each of two replays; each time the stored count remained one. A production build recovered a post from offline, through reload, to SYNCED in Chromium against the hosted database.
-- The deployed Edge Function returned HTTP 200 in AI mode with `glm-4.7-flash`. All five cited titles matched their public database rows. A repeat with the same session was rate-limited, and requests without a real session were rejected.
+- The deployed Edge Function returned HTTP 200 in AI mode with `glm-4.5-flash`; its source titles come from the public rows. An earlier run with `glm-4.7-flash` also returned AI before that model became rate-limited. A repeat with the same session was rate-limited, and requests without a real session were rejected.
 - Digest tests distinguish real Edge output from intentionally induced failure, and confirm posting remains available while a digest request is pending.
 
 ## URLs and submission checklist
