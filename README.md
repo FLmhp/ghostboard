@@ -4,7 +4,7 @@
 
 GhostBoard is an offline-first bulletin board: read and post through a network outage, then sync when the connection returns.
 
-**Kiroween · Resurrection** · [Open GhostBoard](https://ghostboard-virid.vercel.app/) · [MIT](LICENSE)
+**Kiroween · Resurrection** · [Open GhostBoard](https://ghostboard-virid.vercel.app/) · [Watch the 2:32 demo](https://youtu.be/ilBaV5IYLcY) · [Devpost](https://devpost.com/software/ghostboard-p9njf5) · [MIT](LICENSE)
 
 Classic BBSs gave small communities a shared place to leave messages. GhostBoard revives that idea with five boards, a durable local outbox, and an optional digest of recent public activity. No account setup is required for readers or posters.
 
@@ -79,8 +79,9 @@ E2E needs Chromium (`npx playwright install chromium` if not already installed).
 
 - [Specs](.kiro/specs/) captured shell, offline, sync, and digest requirements, design, and tasks. [Steering](.kiro/steering/) set product, security, architecture, and testing constraints.
 - Kiro generated the foundation and shell test-task metadata and ran read-only offline and digest spec reviews. When the Windows sandbox could not launch npm/npx, verification ran on the host without disabling the sandbox.
-- The [lint hook](.kiro/hooks/lint-on-save.json), [Sync Reviewer](docs/sync-review.md), and workspace Playwright MCP configuration are checked in. The review report distinguishes what was run from what was configured.
-- fast-check exercises properties such as stable mutation IDs, ACK safety, retry behavior, and valid digest source references across generated cases.
+- The [lint hook](.kiro/hooks/lint-on-save.json), [Sync Reviewer agent](.kiro/agents/sync-reviewer.json), [review report](docs/sync-review.md), and [Playwright MCP configuration](.kiro/settings/mcp.json) are checked in. The report distinguishes what was run from what was configured.
+- The Sync Reviewer found a rotated anonymous session that could turn an acknowledged post into terminal FAILED and an overlapping sync race; both were fixed and re-reviewed with no remaining major findings. The host ran 285 unit and 26 property tests, both hosted Playwright scenarios, and five hosted integration tests.
+- [fast-check properties](tests/properties/) exercise stable mutation IDs, ACK safety, retry behavior, and valid digest source references across generated cases.
 
 ## Limits
 
