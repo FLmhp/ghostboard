@@ -53,7 +53,7 @@ Live: https://ghostboard-virid.vercel.app/
 ### X (under 280 characters)
 
 ```text
-#KiroweenHackathon26 My favorite Kiro feature: specs + steering turned my offline-first BBS into invariants I could test—same mutation ID on retry, ACK before outbox delete. Sync Reviewer caught a rotated-session bug that could turn an acked post into FAILED. https://youtu.be/ilBaV5IYLcY
+#KiroweenHackathon26 My favorite Kiro feature: specs + steering turned my offline-first BBS into invariants: same mutation ID on retry, ACK before outbox delete. Sync Reviewer caught a rotated-session bug that could turn an acked post into FAILED. https://youtu.be/ilBaV5IYLcY
 ```
 
 ### LinkedIn
